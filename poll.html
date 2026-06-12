@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poll</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1 id="poll-title">Loading poll...</h1>
+    <p class="muted" id="poll-sub"></p>
+  </header>
+
+  <div class="container">
+
+    <!-- Vote card -->
+    <div class="card" id="vote-card" style="display:none;">
+      <h3 style="margin-top:0;">Add your availability</h3>
+      <label for="name-input">Your name</label>
+      <input type="text" id="name-input" placeholder="e.g. Susara" />
+
+      <label>Select all times that work for you</label>
+      <div id="vote-options"></div>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="anon-toggle" />
+        <label for="anon-toggle">Hide my name in results (anonymous)</label>
+      </div>
+
+      <button class="btn" id="submit-btn">Submit my availability</button>
+      <div id="vote-error" class="error" style="display:none;"></div>
+    </div>
+
+    <!-- Results card -->
+    <div class="card" id="results-card" style="display:none;">
+      <h3 style="margin-top:0;"><span class="live-dot"></span>Live results</h3>
+      <div id="results-list"></div>
+      <button class="btn btn-secondary" id="export-btn" style="margin-top: 8px;">Export results as CSV</button>
+    </div>
+
+    <!-- Share card -->
+    <div class="card" id="share-card" style="display:none;">
+      <h3 style="margin-top:0;">Share this poll</h3>
+      <div class="share-box">
+        <input type="text" id="share-url" readonly />
+        <button class="btn btn-secondary" id="copy-btn" style="width:auto; flex-shrink:0;">Copy</button>
+      </div>
+    </div>
+
+    <div id="not-found" class="card center" style="display:none;">
+      <p>Poll not found. Check the link and try again, or <a href="create.html">create a new poll</a>.</p>
+    </div>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="poll.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create a Poll</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>📅 Create a Poll</h1>
+    <p>Add a title and a few date/time options.</p>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <label for="title">Poll title</label>
+      <input type="text" id="title" placeholder="e.g. Team catch-up — September" />
+
+      <label>Date/time options</label>
+      <div id="options-list"></div>
+
+      <div class="btn-row" style="margin-bottom: 16px;">
+        <button type="button" class="btn btn-secondary" id="add-datetime">+ Add date & time</button>
+        <button type="button" class="btn btn-secondary" id="add-text">+ Add custom text</button>
+      </div>
+
+      <button class="btn" id="create-btn">Create poll</button>
+      <div id="error" class="error" style="display:none;"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="create.js"></script>
+</body>
+</html>
